@@ -4,6 +4,8 @@ const cors = require("cors");
 require("dotenv").config();
 const pool = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const authMiddleware = require("./middleware/authMiddleware");
+const readingRoutes = require("./routes/readingRoutes");
 
 const app = express();
 
@@ -11,6 +13,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/readings", readingRoutes);
 
 // Test API
 app.get("/", (req, res) => {
@@ -37,6 +40,12 @@ app.get("/api/health/db", async (req, res) => {
             message: "Database connection failed"
         });
     }
+});
+app.get("/api/auth/profile", authMiddleware, (req, res) => {
+    res.status(200).json({
+        message: "Authentication successful",
+        user: req.user
+    });
 });
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
