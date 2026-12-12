@@ -312,6 +312,7 @@ const getDailyReport = async (req, res) => {
 
         const result = await pool.query(
             `SELECT
+                id,
                 TO_CHAR(reading_date, 'YYYY-MM-DD') AS reading_date,
                 time_slot,
                 glucose_value
