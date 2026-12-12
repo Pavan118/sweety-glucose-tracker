@@ -203,3 +203,20 @@ While building this project, I gained practical experience with:
 **Pavan Sai**
 
 Built as a Junior Full Stack Developer assignment.
+
+## Notes
+
+### Assumptions
+- Each user can record a maximum of four glucose readings per day.
+- Each time slot can have only one reading per day.
+- Glucose readings must be between 40 and 600 mg/dL.
+- Users can view and manage only their own readings.
+- Future dates are not allowed.
+
+### Future Improvements
+If I had more time, I would like to:
+- Add automated backend tests for authentication and reading APIs.
+- Improve the dashboard with glucose trend charts.
+- Add pagination and filtering for reading history.
+- Improve the application's mobile responsiveness.
+- Add more detailed error handling and validation.
